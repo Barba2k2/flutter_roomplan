@@ -1,3 +1,7 @@
+## 0.3.0+5
+
+- **Fix**: Fix crash when a scan ends with an error (UI dismissed off the main thread).
+
 ## 0.3.0+4
 
 - **Chore**: Minimum raised to Flutter 3.50.0 / Dart 3.13.7; all dependencies updated to latest; example apps and tests moved to `package:material_ui`. No API changes.
