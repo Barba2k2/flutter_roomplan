@@ -437,7 +437,11 @@ class RoomPlanController: NSObject, RoomCaptureSessionDelegate, FlutterStreamHan
     endTime = Date()
 
     if let error = error {
-      finish(FlutterError(code: "native_error", message: error.localizedDescription, details: nil))
+      let flutterError = FlutterError(
+        code: "native_error", message: error.localizedDescription, details: nil)
+      DispatchQueue.main.async { [weak self] in
+        self?.finish(flutterError)
+      }
       return
     }
 
@@ -491,13 +495,14 @@ class RoomPlanController: NSObject, RoomCaptureSessionDelegate, FlutterStreamHan
     _ session: RoomCaptureSession, didFailWith error: Error
   ) {
     let roomPlanError = classifyError(error)
-    flutterResult?(
-      FlutterError(
-        code: roomPlanError.code,
-        message: roomPlanError.message,
-        details: roomPlanError.details
-      )
+    let flutterError = FlutterError(
+      code: roomPlanError.code,
+      message: roomPlanError.message,
+      details: roomPlanError.details
     )
+    DispatchQueue.main.async { [weak self] in
+      self?.flutterResult?(flutterError)
+    }
   }
   
   /// Classifies native errors into specific RoomPlanError types
